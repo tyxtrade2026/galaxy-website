@@ -14,9 +14,9 @@
     });
   }
 
-  /* Inquiry form — opens the visitor's email app with a prefilled message.
-     The inquiry is delivered to the address in the form's data-email attribute
-     (set from COMPANY.email in data.js), so no backend is required. */
+  /* Inquiry form — sends directly via FormSubmit.co (no email app required).
+     Recipient comes from the form's data-email attribute (COMPANY.email in data.js).
+     Fallback: if the network request fails, open the visitor's email app. */
   document.querySelectorAll('.inquiry-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -29,43 +29,73 @@
       var phone = val('phone'), product = val('product'), qty = val('qty');
       var message = val('message');
 
-      var subject = 'Website Inquiry' + (company ? ' - ' + company : '') + (product ? ' - ' + product : '');
-      var body = [
-        'Dear Shandong Galaxy team,',
-        '',
-        'I would like to inquire about your modular building products.',
-        '',
-        '--- Inquiry Details ---',
-        'Name: ' + name,
-        'Company: ' + (company || '-'),
-        'Email: ' + email,
-        'WhatsApp / Phone: ' + (phone || '-'),
-        'Product of Interest: ' + (product || '-'),
-        'Quantity: ' + (qty || '-'),
-        '',
-        'Message:',
-        message,
-        '',
-        'Best regards,',
-        name
-      ].join('\n');
-
-      var mailto = 'mailto:' + to
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(body);
-
-      // 打开访客邮件客户端（预填收件人、主题、正文）
-      window.location.href = mailto;
-
+      var subject = 'New Website Inquiry - ' + (company || name)
+        + (product ? ' - ' + product : '');
+      var btn = form.querySelector('button[type="submit"]');
+      var oldLabel = btn ? btn.textContent : '';
       var ok = form.parentElement.querySelector('.form-success');
-      if (ok) {
-        ok.innerHTML = '✓ Your email app is opening with the inquiry ready to send. '
-          + 'Please press <strong>Send</strong> in your email app. '
-          + 'If it did not open, email us directly at <a href="' + mailto + '">' + to + '</a>.';
-        ok.classList.add('show');
-        setTimeout(function () { ok.classList.remove('show'); }, 15000);
+
+      if (btn) { btn.textContent = 'Sending…'; btn.disabled = true; }
+      if (ok) { ok.classList.remove('show'); }
+
+      // FormSubmit AJAX endpoint: https://formsubmit.co/ajax/EMAIL
+      // _subject / _replyto are special fields; others become email body fields.
+      var payload = {
+        _subject: subject,
+        _replyto: email,
+        _template: 'table',
+        Name: name,
+        Company: company || '-',
+        Email: email,
+        'WhatsApp / Phone': phone || '-',
+        'Product of Interest': product || '-',
+        Quantity: qty || '-',
+        Message: message
+      };
+
+      function fallback() {
+        var mailBody = [
+          'Name: ' + name, 'Company: ' + (company || '-'), 'Email: ' + email,
+          'WhatsApp / Phone: ' + (phone || '-'),
+          'Product of Interest: ' + (product || '-'), 'Quantity: ' + (qty || '-'),
+          '', message
+        ].join('\n');
+        var mailto = 'mailto:' + to + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(mailBody);
+        if (ok) {
+          ok.innerHTML = '✓ Your inquiry is ready. Please press <strong>Send</strong> in your '
+            + 'email app, or email us directly at <a href="' + mailto + '">' + to + '</a>.';
+          ok.classList.add('show');
+          setTimeout(function () { ok.classList.remove('show'); }, 15000);
+        }
+        window.location.href = mailto;
       }
-      form.reset();
+
+      if (typeof fetch !== 'function') { fallback(); return; }
+
+      fetch('https://formsubmit.co/ajax/' + to, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function (res) {
+        if (!res.ok) throw new Error('submit failed: ' + res.status);
+        return res.json();
+      })
+      .then(function () {
+        if (btn) { btn.textContent = oldLabel; btn.disabled = false; }
+        form.reset();
+        if (ok) {
+          ok.innerHTML = '✓ Thank you! Your inquiry has been sent to our team. '
+            + 'We will get back to you shortly.';
+          ok.classList.add('show');
+          setTimeout(function () { ok.classList.remove('show'); }, 12000);
+        }
+      })
+      .catch(function () {
+        if (btn) { btn.textContent = oldLabel; btn.disabled = false; }
+        fallback();
+      });
     });
   });
 
