@@ -1,0 +1,16 @@
+{
+  "name": "shandong-galaxy-website",
+  "version": "1.0.0",
+  "description": "B2B website for Shandong Galaxy New Building Materials Co., Ltd",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "images": "node scripts/generate-images.js",
+    "dev": "node scripts/build.js && npx serve dist -l 3000",
+    "preview": "npx serve dist -l 3000"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

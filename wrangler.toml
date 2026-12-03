@@ -1,0 +1,5 @@
+# Cloudflare Pages 配置（供 wrangler 直接部署使用）
+# 也可在 Cloudflare Dashboard 里直接连接 GitHub 仓库，无需此文件
+name = "shandong-galaxy"
+compatibility_date = "2026-11-30"
+pages_build_output_dir = "dist"
