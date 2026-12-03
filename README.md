@@ -115,7 +115,7 @@ node scripts/serve.js 3000   # 本地预览 http://localhost:3000（推荐，禁
 | 域名 | `galaxyprefabhouse.com`（已写入，暂未购买） | 购买域名后在 Cloudflare 绑定，网站代码无需改动 |
 | 企业邮箱 | `sales@galaxyprefabhouse.com`（已写入，暂未开通） | 开通邮箱后即可正常收信，网站代码无需改动 |
 | 占位图片 | 白底蓝色占位图（WebP） | 用真实产品/工厂/案例/新闻/证书照片覆盖同名 WebP |
-| 询盘表单 | 演示版（只弹提示，不存数据） | 接入表单服务（如 Formspree / Web3Forms / 自建 API） |
+| 询盘表单 | ✅ 已接入 mailto 直邮（提交后打开访客邮件客户端，预填内容发到企业邮箱） | 如需网页直传体验，可升级 Formspree / Web3Forms |
 
 ---
 
