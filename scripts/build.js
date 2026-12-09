@@ -70,24 +70,18 @@ function newsCard(n) {
    ============================================================ */
 function buildHome() {
   const body = `
-  <section class="hero"><div class="container"><div class="hero-grid">
-    <div>
-      <span class="eyebrow">Since ${COMPANY.founded} · ${COMPANY.employees} Employees</span>
-      <h1>Modular Buildings,<br><em>Built to Deliver.</em></h1>
-      <p class="hero-lead">${COMPANY.description}</p>
-      <div class="hero-actions">
-        <a href="products.html" class="btn btn-primary btn-arrow">Explore Products</a>
-        <a href="contact.html" class="btn btn-outline">Get a Quote</a>
-      </div>
-      <div class="hero-stats">
-        <div><strong>${COMPANY.founded}</strong><span>Founded</span></div>
-        <div><strong>5</strong><span>Production Bases</span></div>
-        <div><strong>${COMPANY.employees}</strong><span>Employees</span></div>
-      </div>
+  <section class="hero hero-photo"><div class="container"><div class="hero-content">
+    <span class="eyebrow">Since ${COMPANY.founded} · ${COMPANY.employees} Employees</span>
+    <h1>Modular Buildings,<br><em>Built to Deliver.</em></h1>
+    <p class="hero-lead">${COMPANY.description}</p>
+    <div class="hero-actions">
+      <a href="products.html" class="btn btn-primary btn-arrow">Explore Products</a>
+      <a href="contact.html" class="btn btn-outline">Get a Quote</a>
     </div>
-    <div class="hero-visual">
-      <img src="images/hero.webp" alt="Modular container houses and space capsules by Shandong Galaxy" width="1200" height="1000">
-      <div class="badge"><strong>One-stop</strong><span>Modular Building Solution</span></div>
+    <div class="hero-stats">
+      <div><strong>${COMPANY.founded}</strong><span>Founded</span></div>
+      <div><strong>5</strong><span>Production Bases</span></div>
+      <div><strong>${COMPANY.employees}</strong><span>Employees</span></div>
     </div>
   </div></div></section>
 
@@ -175,10 +169,12 @@ function buildProducts() {
    ============================================================ */
 function buildProductDetails() {
   PRODUCTS.forEach((p, i) => {
-    const extras = [
-      require('../data').PRODUCTS[(i + 1) % PRODUCTS.length].image,
-      require('../data').PRODUCTS[(i + 2) % PRODUCTS.length].image,
-    ];
+    const extras = p.gallery && p.gallery.length
+      ? p.gallery
+      : [
+          require('../data').PRODUCTS[(i + 1) % PRODUCTS.length].image,
+          require('../data').PRODUCTS[(i + 2) % PRODUCTS.length].image,
+        ];
     const jsonLd = {
       '@context': 'https://schema.org', '@type': 'Product',
       name: p.name, description: p.summary,
@@ -189,8 +185,7 @@ function buildProductDetails() {
     <section class="section"><div class="container"><div class="detail-layout">
       <div><img class="detail-hero-img" src="images/${p.image}" alt="${p.name}" width="900" height="700">
         <div class="detail-gallery">
-          <img src="images/${extras[0]}" alt="${p.name} detail" loading="lazy">
-          <img src="images/${extras[1]}" alt="${p.name} application" loading="lazy">
+          ${extras.map((img, gi) => `<img src="images/${img}" alt="${p.name} photo ${gi + 2}" loading="lazy">`).join('')}
         </div>
       </div>
       <div class="detail-info">
