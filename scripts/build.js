@@ -27,6 +27,11 @@ function write(rel, html) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   // 给所有本地图片引用加版本号，避免替换图片后浏览器仍显示旧的缓存图
   html = html.replace(/(src|href)="images\/([^"]+)"/g, (m, attr, f) => `${attr}="images/${f}${f.includes('?') ? '&' : '?'}v=${IMG_V}"`);
+  // URL 规范化：Cloudflare Pages 会把 /xxx.html 308 重定向到 /xxx，
+  // 站内链接与 canonical 统一使用无扩展名 clean URL，避免 GSC "网页会自动重定向"
+  html = html.replace(/(href="https:\/\/www\.galaxyprefabhouse\.com\/[a-z0-9-]+)\.html"/g, '$1"');
+  html = html.replace(/href="([a-z0-9-]+)\.html"/g, (m, name) =>
+    name === 'index' ? 'href="/"' : `href="/${name}"`);
   fs.writeFileSync(file, html, 'utf8');
 }
 function copyDir(src, dest) {
@@ -160,7 +165,7 @@ function buildProducts() {
     title: 'Products | Shandong Galaxy — Container Houses, Space Capsules & More',
     description: 'Browse Shandong Galaxy products: camp, quick-assembly, packaged, expandable, folding, special containers, space capsules, apple cabins and one-stop modular building solutions.',
     keywords: 'container house products, space capsule, apple cabin, modular camp, special container, Shandong Galaxy',
-    canonical: 'products.html', active: 'products', body,
+    canonical: 'products', active: 'products', body,
   }));
 }
 
@@ -208,7 +213,7 @@ function buildProductDetails() {
       title: `${p.name} | Shandong Galaxy`,
       description: `${p.summary} ${p.detail.slice(0, 120)}`,
       keywords: `${p.name}, ${p.tag}, modular building, Shandong Galaxy`,
-      canonical: `product-${p.slug}.html`, active: 'product', body,
+      canonical: `product-${p.slug}`, active: 'product', body,
       extraHead: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
     }));
   });
@@ -243,7 +248,7 @@ function buildProjects() {
       title: `Projects - Page ${pg} | Shandong Galaxy`,
       description: `Explore modular container house and capsule projects by Shandong Galaxy. Page ${pg} of ${pages}.`,
       keywords: 'modular building projects, container house projects, space capsule resort, Shandong Galaxy',
-      canonical: rel, active: 'projects', body,
+      canonical: cleanUrl(rel), active: 'projects', body,
     }));
   }
 }
@@ -273,7 +278,7 @@ function buildNews() {
       title: `News - Page ${pg} | Shandong Galaxy`,
       description: `Latest news and updates from Shandong Galaxy, modular building manufacturer. Page ${pg} of ${pages}.`,
       keywords: 'modular building news, container house industry news, Shandong Galaxy news',
-      canonical: rel, active: 'news', body,
+      canonical: cleanUrl(rel), active: 'news', body,
     }));
   }
 }
@@ -319,7 +324,7 @@ function buildProjectDetails() {
       title: `${p.title} | Shandong Galaxy`,
       description: p.body[0],
       keywords: `${p.category}, ${p.location}, modular building project, container house, Shandong Galaxy`,
-      canonical: `project-${p.slug}.html`, active: 'projects', body,
+      canonical: `project-${p.slug}`, active: 'projects', body,
       extraHead: `<script type="application/ld+json">${JSON.stringify({
         '@context': 'https://schema.org', '@type': 'Article',
         headline: p.title, image: `https://www.galaxyprefabhouse.com/images/${p.image}`,
@@ -365,7 +370,7 @@ function buildNewsDetails() {
       title: `${n.title} | Shandong Galaxy`,
       description: n.excerpt,
       keywords: 'modular building news, container house industry, Shandong Galaxy',
-      canonical: `news-${n.slug}.html`, active: 'news', body,
+      canonical: `news-${n.slug}`, active: 'news', body,
       extraHead: `<script type="application/ld+json">${JSON.stringify({
         '@context': 'https://schema.org', '@type': 'Article',
         headline: n.title, datePublished: n.date,
@@ -417,7 +422,7 @@ function buildAbout() {
     title: 'About Us | Shandong Galaxy — 5 Production Bases Since 2016',
     description: COMPANY.description,
     keywords: 'Shandong Galaxy, modular building manufacturer, production bases, ISO 9001, ISO 14001, ISO 45001',
-    canonical: 'about.html', active: 'about', body,
+    canonical: 'about', active: 'about', body,
   }));
 }
 
@@ -461,28 +466,110 @@ function buildContact() {
     title: 'Contact Us | Shandong Galaxy — Get a Quote for Modular Buildings',
     description: `Contact Shandong Galaxy for container houses, space capsules and one-stop modular building solutions. WhatsApp ${COMPANY.whatsapp}, email ${COMPANY.email}.`,
     keywords: 'contact Shandong Galaxy, container house quote, WhatsApp modular building, modular house supplier',
-    canonical: 'contact.html', active: 'contact', body,
+    canonical: 'contact', active: 'contact', body,
   }));
 }
 
 /* ============================================================
    SITEMAP / ROBOTS / FAVICON
    ============================================================ */
+// 站内 URL 统一为无扩展名 clean URL（与 Cloudflare Pages 规范化结果一致）
+const cleanUrl = file => file === 'index.html' ? '' : file.replace(/\.html$/, '');
+
 function buildSEO() {
-  const urls = ['index.html', 'products.html', 'projects.html', 'about.html', 'contact.html', 'news.html'];
-  PRODUCTS.forEach(p => urls.push(`product-${p.slug}.html`));
-  PROJECTS.forEach(p => urls.push(`project-${p.slug}.html`));
-  NEWS.forEach(n => urls.push(`news-${n.slug}.html`));
-  for (let i = 2; i <= Math.ceil(PROJECTS.length / 9); i++) urls.push(`projects-${i}.html`);
-  for (let i = 2; i <= Math.ceil(NEWS.length / 8); i++) urls.push(`news-${i}.html`);
+  const files = ['index.html', 'products.html', 'projects.html', 'about.html', 'contact.html', 'news.html'];
+  PRODUCTS.forEach(p => files.push(`product-${p.slug}.html`));
+  PROJECTS.forEach(p => files.push(`project-${p.slug}.html`));
+  NEWS.forEach(n => files.push(`news-${n.slug}.html`));
+  for (let i = 2; i <= Math.ceil(PROJECTS.length / 9); i++) files.push(`projects-${i}.html`);
+  for (let i = 2; i <= Math.ceil(NEWS.length / 8); i++) files.push(`news-${i}.html`);
   const base = 'https://www.galaxyprefabhouse.com/';
   const today = new Date().toISOString().slice(0, 10);
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${base}${u === 'index.html' ? '' : u}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${u === 'index.html' ? '1.0' : '0.7'}</priority></url>`).join('\n')}
+${files.map(f => `  <url><loc>${base}${cleanUrl(f)}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${f === 'index.html' ? '1.0' : '0.7'}</priority></url>`).join('\n')}
 </urlset>`;
   write('sitemap.xml', sitemap);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
+}
+
+/* ============================================================
+   AGENT DISCOVERABILITY: llms.txt + ARD manifest
+   ============================================================ */
+function buildAgentFiles() {
+  const base = 'https://www.galaxyprefabhouse.com';
+  // llms.txt：Lighthouse 要求 H1 + Markdown 链接 + 超过 50 字符
+  const productLines = PRODUCTS.map(p => `- [${p.name}](${base}/product-${p.slug}): ${p.summary}`).join('\n');
+  const llms = `# ${COMPANY.name}
+
+> ${COMPANY.description}
+
+Founded in ${COMPANY.founded}, headquartered in ${COMPANY.headquarters}. ${COMPANY.employees} employees, five production bases across China. We design, manufacture and install container houses, space capsules, apple cabins and one-stop modular building solutions.
+
+## Products
+${productLines}
+
+## Key Pages
+- [Home](${base}/)
+- [All Products](${base}/products)
+- [Projects](${base}/projects)
+- [About Us](${base}/about)
+- [Contact Us](${base}/contact)
+- [News](${base}/news)
+
+## Contact
+- Email: ${COMPANY.email}
+- WhatsApp: ${COMPANY.whatsapp}
+- Website: ${base}/
+`;
+  write('llms.txt', llms);
+
+  // ARD v0.91 manifest：同时发布到 ard.json（新路径）与 ai-catalog.json（Lighthouse 13.5 兼容路径）
+  const ard = {
+    entries: [
+      {
+        identifier: 'urn:air:galaxyprefabhouse.com:doc:llms-txt',
+        displayName: 'Shandong Galaxy Company & Product Information',
+        type: 'text/markdown',
+        url: `${base}/llms.txt`,
+        description: 'Machine-readable Markdown summary of company profile, product catalog and contact information.',
+        capabilities: ['TechnicalDocumentation'],
+        representativeQueries: [
+          'what modular container products does Shandong Galaxy offer',
+          'how to contact Shandong Galaxy for a container house quote'
+        ]
+      },
+      {
+        identifier: 'urn:air:galaxyprefabhouse.com:doc:products',
+        displayName: 'Shandong Galaxy Product Catalog',
+        type: 'text/html',
+        url: `${base}/products`,
+        description: 'Full catalog of modular container houses, camps, space capsules and apple cabins.',
+        capabilities: ['ProductCatalog'],
+        representativeQueries: [
+          'browse container house and space capsule products',
+          'find expandable and folding container house specifications'
+        ]
+      },
+      {
+        identifier: 'urn:air:galaxyprefabhouse.com:tool:contact',
+        displayName: 'Shandong Galaxy Inquiry Form',
+        type: 'text/html',
+        url: `${base}/contact`,
+        description: 'Web form to request a quote for modular buildings and one-stop building solutions.',
+        capabilities: ['InquiryForm', 'QuoteRequest'],
+        representativeQueries: [
+          'request a quote for a modular container house',
+          'send an inquiry to Shandong Galaxy sales team'
+        ]
+      }
+    ]
+  };
+  const json = JSON.stringify(ard, null, 2);
+  for (const name of ['ard.json', 'ai-catalog.json']) {
+    fs.mkdirSync(path.join(DIST, '.well-known'), { recursive: true });
+    fs.writeFileSync(path.join(DIST, '.well-known', name), json, 'utf8');
+  }
 }
 
 /* ---------- 主流程 ---------- */
@@ -516,6 +603,7 @@ buildNewsDetails();
 buildAbout();
 buildContact();
 buildSEO();
+buildAgentFiles();
 
 const count = fs.readdirSync(DIST).filter(f => f.endsWith('.html')).length;
 console.log(`Done. ${count} HTML pages generated in dist/`);

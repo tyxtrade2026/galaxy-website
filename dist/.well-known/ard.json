@@ -1,0 +1,47 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:galaxyprefabhouse.com:doc:llms-txt",
+      "displayName": "Shandong Galaxy Company & Product Information",
+      "type": "text/markdown",
+      "url": "https://www.galaxyprefabhouse.com/llms.txt",
+      "description": "Machine-readable Markdown summary of company profile, product catalog and contact information.",
+      "capabilities": [
+        "TechnicalDocumentation"
+      ],
+      "representativeQueries": [
+        "what modular container products does Shandong Galaxy offer",
+        "how to contact Shandong Galaxy for a container house quote"
+      ]
+    },
+    {
+      "identifier": "urn:air:galaxyprefabhouse.com:doc:products",
+      "displayName": "Shandong Galaxy Product Catalog",
+      "type": "text/html",
+      "url": "https://www.galaxyprefabhouse.com/products",
+      "description": "Full catalog of modular container houses, camps, space capsules and apple cabins.",
+      "capabilities": [
+        "ProductCatalog"
+      ],
+      "representativeQueries": [
+        "browse container house and space capsule products",
+        "find expandable and folding container house specifications"
+      ]
+    },
+    {
+      "identifier": "urn:air:galaxyprefabhouse.com:tool:contact",
+      "displayName": "Shandong Galaxy Inquiry Form",
+      "type": "text/html",
+      "url": "https://www.galaxyprefabhouse.com/contact",
+      "description": "Web form to request a quote for modular buildings and one-stop building solutions.",
+      "capabilities": [
+        "InquiryForm",
+        "QuoteRequest"
+      ],
+      "representativeQueries": [
+        "request a quote for a modular container house",
+        "send an inquiry to Shandong Galaxy sales team"
+      ]
+    }
+  ]
+}

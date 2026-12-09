@@ -85,6 +85,8 @@ function head({ title, description, keywords, canonical, extra = '' }) {
 <meta name="description" content="${description}">
 <meta name="keywords" content="${keywords}">
 <link rel="canonical" href="https://www.galaxyprefabhouse.com/${canonical}">
+<link rel="ard" href="/.well-known/ard.json">
+<link rel="ai-catalog" href="/.well-known/ard.json">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
