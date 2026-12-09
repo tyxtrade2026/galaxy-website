@@ -74,36 +74,36 @@ function newsCard(n) {
    HOME
    ============================================================ */
 function buildHome() {
+  const heroChips = PRODUCTS.map(p => `<a href="product-${p.slug}.html" class="hero-chip">${p.name}</a>`).join('');
   const body = `
-  <section class="hero hero-photo"><div class="container"><div class="hero-content">
-    <span class="eyebrow">Since ${COMPANY.founded} · ${COMPANY.employees} Employees</span>
-    <h1>Modular Buildings,<br><em>Built to Deliver.</em></h1>
-    <p class="hero-lead">${COMPANY.description}</p>
-    <div class="hero-actions">
-      <a href="products.html" class="btn btn-primary btn-arrow">Explore Products</a>
-      <a href="contact.html" class="btn btn-outline">Get a Quote</a>
+  <section class="hero hero-split"><div class="container"><div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Since ${COMPANY.founded} · Shandong, China</span>
+      <h1>Modular Buildings,<br><em>Built to Deliver.</em></h1>
+      <p class="hero-lead">Shandong Galaxy designs and manufactures container houses, space capsules and apple cabins — delivering move-in-ready, one-stop modular building solutions from five production bases across China.</p>
+      <div class="hero-stats">
+        <div><strong>${COMPANY.founded}</strong><span>Founded</span></div>
+        <div><strong>5</strong><span>Production Bases</span></div>
+        <div><strong>${COMPANY.employees}</strong><span>Employees</span></div>
+        <div><strong>10+</strong><span>Years Experience</span></div>
+      </div>
+      <div class="hero-products">
+        <span class="hero-products-label">Our Main Products</span>
+        <div class="hero-chips">${heroChips}</div>
+      </div>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-primary btn-arrow">Explore Products</a>
+        <a href="contact.html" class="btn btn-outline">Get a Quote</a>
+        <a href="about.html" class="hero-text-link">About us →</a>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div><strong>${COMPANY.founded}</strong><span>Founded</span></div>
-      <div><strong>5</strong><span>Production Bases</span></div>
-      <div><strong>${COMPANY.employees}</strong><span>Employees</span></div>
+    <div class="hero-visual">
+      <img src="images/hero.webp" alt="Shandong Galaxy modular container house camp" width="1600" height="1067">
+      <div class="hero-badge"><strong>One-stop</strong><span>Modular Building Solution</span></div>
     </div>
   </div></div></section>
 
-  <!-- 1. Who we are -->
-  <section class="who-section"><div class="container"><div class="who-box">
-    <span class="eyebrow">Who We Are</span>
-    <h2>Your Trusted Modular Building Partner</h2>
-    <p>Founded in ${COMPANY.founded} and headquartered in ${COMPANY.headquarters}, Shandong Galaxy has grown into a leading manufacturer of container houses, space capsules and apple cabins. With ${COMPANY.employees} employees and five production bases across China, we deliver complete, move-in-ready modular buildings to clients worldwide.</p>
-    <a href="about.html" class="btn btn-primary btn-arrow">More About Us</a>
-    <div class="who-facts">
-      <div><strong>5</strong><span>Production Bases</span></div>
-      <div><strong>${COMPANY.employees}</strong><span>Skilled Employees</span></div>
-      <div><strong>10+</strong><span>Years of Experience</span></div>
-    </div>
-  </div></div></section>
-
-  <!-- 2. Products -->
+  <!-- 1. Products -->
   <section class="section"><div class="container">
     <div class="section-head"><span class="eyebrow">Our Products</span><h2>What We Build</h2><p>From container houses to futuristic capsules, we offer a complete range of modular structures for living, working and hospitality.</p></div>
     <div class="product-grid">${HOME_PRODUCTS.map(productCard).join('')}</div>
