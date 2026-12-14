@@ -266,6 +266,134 @@ const PROJECTS = [
 */
 const NEWS = [
   {
+    slug: 'apple-cabin-vs-space-capsule',
+    title: 'Apple Cabin vs Space Capsule: Which Modular Pod Fits Your Project?',
+    date: '2026-12-14',
+    image: 'article-apple-cabin.webp',
+    heroAlt: 'Modern white apple cabin with rounded edges and a large glass front',
+    category: "Buyer's Guide",
+    readTime: '8 min',
+    excerpt: 'A practical side-by-side guide to apple cabins and space capsules — design, space, applications, delivery and cost — to help you choose the right modular pod and request an accurate quote.',
+    keywords: 'apple cabin, space capsule, modular pod, capsule house, glamping unit, prefab cabin, Shandong Galaxy',
+    body: [
+      {
+        p: 'Choosing between an apple cabin and a space capsule comes down to three questions: how much space you need, where the unit will sit, and the experience you want to create. Apple cabins are compact, softly rounded cabins built for comfort and fast placement. Space capsules are sleeker, wider and designed to feel like a destination. Both are factory-built, arrive largely finished and can be on site in a fraction of the time of conventional construction. This guide compares them point by point — and shows how to get a precise quote.'
+      },
+      { h2: 'What Is an Apple Cabin?' },
+      {
+        p: 'An apple cabin is a prefabricated living unit recognised by its smooth, rounded corners and its distinctive apple-like silhouette. Usually between 18 and 30 square metres, it is built around a light steel frame with insulated wall panels, a moulded shell and large glazed openings. The shape is not just aesthetic: the rounded geometry reduces wind resistance, eliminates sharp corners and gives the interior a softer, more spacious feel.'
+      },
+      {
+        p: 'Inside, an apple cabin is typically a compact studio or one-bedroom layout. A sleeping area, kitchenette, bathroom and sitting zone are standard, with the panoramic front glazing as the focal point. Because the unit is built off site, wiring, plumbing, insulation and finishes are completed in the factory. What arrives on your land is a near-finished room, not a construction project.'
+      },
+      {
+        p: 'Buyers most often use apple cabins as backyard guest rooms, home offices, short-term rental units and roadside hospitality pods. Their smaller footprint makes them easier to transport and easier to permit, and they work on tight sites where a larger structure would not fit.'
+      },
+      { h2: 'What Is a Space Capsule?' },
+      {
+        p: 'A space capsule takes its design language from aerospace and modern tourism. It is generally larger and wider than an apple cabin, with an elegant curved body, expansive floor-to-ceiling glass and an optional viewing deck or terrace. Where an apple cabin reads as a cosy room, a space capsule is deliberately designed as an experience — a place guests photograph, share and remember.'
+      },
+      {
+        p: 'The interior of a space capsule is optimised for comfort and views. Typical layouts include a queen bed facing a panoramic window, a lounge, a private bathroom and smart controls for lighting and climate. Many operators add an outdoor platform so guests can take in the landscape. This makes the capsule popular in scenic destinations such as mountains, lakesides, forests and coastal resorts.'
+      },
+      {
+        img: 'article-space-capsule.webp',
+        alt: 'Futuristic white space capsule with panoramic glass walls beside a tropical pool',
+        caption: 'A space capsule resort unit with panoramic glazing and a private viewing deck.'
+      },
+      {
+        p: 'Because of its size, a space capsule usually requires a wider access route and a crane or forklift for placement. That is a practical consideration, but one that is easily managed when the site is assessed before production — which is exactly what our engineering team does for every inquiry.'
+      },
+      { h2: 'Apple Cabin vs Space Capsule: A Side-by-Side Comparison' },
+      {
+        p: 'The two products are built on the same principles of modular manufacturing, but they serve slightly different goals. The comparison below reflects typical configurations; both can be customised.'
+      },
+      {
+        ul: [
+          'Footprint and space: apple cabins are usually 18–30 m² and feel intimate and efficient; space capsules are typically 28–45 m² with a more open, lounge-like interior.',
+          'Design character: apple cabins are soft, minimal and homely; space capsules are bold, futuristic and photographic.',
+          'Glazing and views: both use large windows, but capsules usually offer wider panoramic facades and often a viewing deck.',
+          'Best locations: apple cabins suit gardens, offices, small rental plots and compact hospitality sites; capsules suit resorts, scenic viewpoints and premium glamping.',
+          'Transport and installation: apple cabins are lighter and fit tighter access; capsules need broader access and lifting equipment.',
+          'Investment level: apple cabins are generally the more budget-friendly entry point; capsules command a higher price and often a higher nightly rate.'
+        ]
+      },
+      {
+        p: 'Neither option is universally better. The right choice depends on your land, budget and the experience you want to create. A well-chosen unit fits the site rather than fighting it.'
+      },
+      { h2: 'Applications: Where Each Pod Works Best' },
+      {
+        p: 'For private buyers, an apple cabin adds living space without a full build — a guest house, studio, home office or parent suite. Hospitality operators use them to add rooms quickly and spread units across a plot with minimal disruption. Because each unit is self-contained, one cabin can be added at a time as demand grows.'
+      },
+      {
+        p: 'Space capsules excel where the setting is part of the product. Resorts use them as signature accommodation, campgrounds to upgrade from tents, and developers to create a distinctive image. The panoramic glass and deck turn the landscape into the main interior feature, which is why capsules often achieve higher occupancy and premium pricing.'
+      },
+      {
+        p: 'Both units also serve specialist needs: remote workforce housing, research stations, disaster relief and modular retail or office pods. Describe the use case and a manufacturer can usually adapt the base design.'
+      },
+      { h2: 'Quality, Customization and Delivery' },
+      {
+        p: 'A modular pod is only as good as the structure and finishes inside it. Ask about the steel frame, the insulation, the glazing specification and the waterproofing details — these determine how the unit performs in heat, cold, rain and wind. At Shandong Galaxy, each pod is built around a galvanised steel frame with insulated sandwich panels, double-glazed windows and properly sealed joints, and the same quality system covers our <a href="product-apple-cabin.html">apple cabins</a> and <a href="product-space-capsule.html">space capsules</a>.'
+      },
+      {
+        p: 'Customization usually covers layout, colour, interior finishes, glazing, furniture and branding. Because production happens in the factory, changes are made to the drawings before cutting begins — far cheaper and more reliable than changing a conventional build midway. Lead time depends on quantity and specification, but standard units are typically produced in weeks rather than months.'
+      },
+      {
+        p: 'Delivery is the other major advantage. Units are transported by truck and lifted into position, after which utilities are connected. Compared with site-built construction, this removes most weather risk, reduces on-site labour and keeps disruption to a minimum. A clear site plan and access check before shipping prevent almost all placement problems.'
+      },
+      { h2: 'How to Choose the Right Unit' },
+      {
+        p: 'Start with the site. Measure the access road, turning space and allowable footprint, then check local setback and permit rules. Next, decide who will use the unit and for how long — a guest room, a nightly rental or a long-stay residence each favour a different layout. Finally, set a realistic budget covering transport, foundation, lifting and utility connection, not just the unit.'
+      },
+      {
+        p: 'If your site is compact and your priority is a comfortable, cost-effective room, an apple cabin is usually the smarter starting point. If your site has a view worth showcasing and you are building a hospitality product, a space capsule will more than repay the difference through guest appeal. Many buyers eventually use both — capsules as the premium units and apple cabins as the supporting accommodation.'
+      },
+      {
+        p: 'The most reliable way to decide is to turn your own numbers into a quote. A manufacturer who asks about your site, climate, quantity and intended use is giving you a far more useful answer than a generic price list.'
+      },
+      { h2: 'Why Work Directly With the Manufacturer' },
+      {
+        p: 'Trading companies add cost and distance between you and the factory. Working directly means you deal with the people who design and build the unit, can request drawing changes and see quality checks before shipment. Shandong Galaxy was founded in 2016, employs over 300 people and runs five production bases across China, so both lines are backed by real capacity.'
+      },
+      {
+        p: 'That relationship also matters after delivery. Spare parts, replacement panels and technical guidance come from the team that built your pod, keeping a property running for years. Whether you need one cabin or a full resort layout, the process starts with a conversation.'
+      },
+      {
+        h2: 'Frequently Asked Questions',
+        faqHeading: 'Frequently Asked Questions',
+        faq: [
+          {
+            q: 'What is the difference between an apple cabin and a space capsule?',
+            a: 'An apple cabin is a compact, rounded modular cabin focused on comfort and efficient use of space, typically 18–30 m². A space capsule is larger and wider, with panoramic glazing and often a viewing deck, designed as a hospitality experience. Both are factory-built and delivered near-finished.'
+          },
+          {
+            q: 'How long does delivery and installation take?',
+            a: 'Standard units are produced within a few weeks, depending on quantity and customization. Shipping time depends on your location. On site, installation usually means placing the unit on a prepared base and connecting utilities — often completed in one to two days.'
+          },
+          {
+            q: 'Can I customize the layout and interior?',
+            a: 'Yes. Layout, colour, interior finishes, glazing, furniture and branding can all be adjusted. Because units are built to drawing in the factory, changes should be confirmed before production begins to keep cost and timing predictable.'
+          },
+          {
+            q: 'Are these units suitable for cold or hot climates?',
+            a: 'Yes. Insulation, glazing, heating and ventilation are specified for your climate. Tell us your location and we will recommend the right specification.'
+          },
+          {
+            q: 'Do I need a building permit?',
+            a: 'Rules vary by country and municipality. Many areas treat these as movable structures, but you should confirm local requirements. We can provide drawings to support your application.'
+          },
+          {
+            q: 'How do I get a price for my project?',
+            a: 'Send your quantity, intended use, site location and any layout preferences. Our team will confirm the specification and return a detailed quote, usually within 24 hours.'
+          }
+        ]
+      },
+      {
+        p: 'Still weighing an apple cabin against a space capsule — or planning a mixed development? Tell us about your site, your timeline and your budget. Our engineers will recommend the right unit, prepare drawings and send a clear quote within 24 hours. <a href="contact.html">Contact Shandong Galaxy</a> today, or message our team on WhatsApp to start the conversation.'
+      }
+    ]
+  },
+  {
     slug: 'container-buildings-disaster-recovery',
     title: 'How Container Buildings Support Rapid Recovery After Disasters', date: '2026-11-27', image: 'news-1.webp',
     excerpt: 'Modular container buildings are increasingly used in post-disaster school and healthcare recovery programs.',

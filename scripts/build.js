@@ -50,6 +50,25 @@ function newsDate(d) {
 }
 function fmt(n) { return String(n).padStart(2, '0'); }
 
+// 结构化文章正文渲染：兼容纯字符串段落，同时支持 h2 / img / ul / faq 内容块
+function renderBodyBlocks(blocks) {
+  return blocks.map(b => {
+    if (typeof b === 'string') return `<p>${b}</p>`;
+    if (b.faq) return `<div class="article-faq"><h2>${b.h2 || b.faqHeading || 'Frequently Asked Questions'}</h2>${b.faq.map(f => `<details class="faq-item"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>`;
+    if (b.h2) return `<h2>${b.h2}</h2>`;
+    if (b.img) return `<figure class="article-figure"><img src="images/${b.img}" alt="${b.alt || ''}" width="1600" height="1152" loading="lazy">${b.caption ? `<figcaption>${b.caption}</figcaption>` : ''}</figure>`;
+    if (b.ul) return `<ul class="article-ul">${b.ul.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    if (b.p) return `<p>${b.p}</p>`;
+    return '';
+  }).join('');
+}
+// 收集 FAQ 块生成 FAQPage JSON-LD，提升 AEO / 语音与 AI 引擎引用率
+function collectFaqs(blocks) {
+  const out = [];
+  blocks.forEach(b => { if (b && b.faq) b.faq.forEach(f => out.push(f)); });
+  return out;
+}
+
 /* ---------- 卡片组件 ---------- */
 function productCard(p) {
   return `<a class="product-card reveal" href="product-${p.slug}.html">
@@ -340,14 +359,16 @@ function buildProjectDetails() {
 function buildNewsDetails() {
   NEWS.forEach((n, i) => {
     const prev = NEWS[i - 1], next = NEWS[i + 1];
+    const faqs = collectFaqs(n.body);
+    const breadcrumbLabel = n.category || 'News & Updates';
     const body = `${crumb(`<a href="news.html">News</a><span>/</span>${n.title}`)}
     <article class="section"><div class="container article-layout">
       <div class="article-main">
-        <span class="eyebrow">News & Updates</span>
+        <span class="eyebrow">${breadcrumbLabel}</span>
         <h1>${n.title}</h1>
-        <div class="article-meta">${newsDate(n.date)}</div>
-        <img class="article-hero" src="images/${n.image}" alt="${n.title}" width="800" height="550">
-        <div class="article-body">${n.body.map(t => `<p>${t}</p>`).join('')}</div>
+        <div class="article-meta">${newsDate(n.date)}${n.readTime ? ` · ${n.readTime} read` : ''}</div>
+        <img class="article-hero" src="images/${n.image}" alt="${n.heroAlt || n.title}" width="1600" height="1152">
+        <div class="article-body">${renderBodyBlocks(n.body)}</div>
         <div class="article-nav">
           ${prev ? `<a href="news-${prev.slug}.html">← Previous Article</a>` : '<span></span>'}
           <a href="news.html">All News</a>
@@ -355,10 +376,15 @@ function buildNewsDetails() {
         </div>
       </div>
       <aside class="article-aside">
+        <div class="aside-card aside-cta">
+          <h3>Planning a Project?</h3>
+          <p style="font-size:14px;color:var(--ink-2);margin-bottom:16px">Tell us your site and requirements. Our engineers reply within 24 hours.</p>
+          <a href="contact.html" class="btn btn-primary btn-arrow" style="width:100%">Get a Free Quote</a>
+          <a href="${COMPANY.whatsappLink}" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;margin-top:10px">Chat on WhatsApp</a>
+        </div>
         <div class="aside-card">
           <h3>Related Products</h3>
           ${PRODUCTS.slice(0, 4).map(x => `<a class="aside-link" href="product-${x.slug}.html">${x.name}</a>`).join('')}
-          <a href="contact.html" class="btn btn-primary btn-arrow" style="width:100%;margin-top:18px">Get a Quote</a>
         </div>
         <div class="aside-card aside-related">
           <h3>Latest News</h3>
@@ -366,17 +392,29 @@ function buildNewsDetails() {
         </div>
       </aside>
     </div></article>`;
+    const articleSchema = {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: n.title, description: n.excerpt, datePublished: n.date,
+      dateModified: n.date, mainEntityOfPage: `https://www.galaxyprefabhouse.com/news-${n.slug}`,
+      image: `https://www.galaxyprefabhouse.com/images/${n.image}`,
+      author: { '@type': 'Organization', name: COMPANY.name, url: 'https://www.galaxyprefabhouse.com/' },
+      publisher: { '@type': 'Organization', name: COMPANY.shortName, logo: { '@type': 'ImageObject', url: 'https://www.galaxyprefabhouse.com/images/logo.webp' } },
+      keywords: n.keywords || 'modular building, container house, Shandong Galaxy',
+    };
+    const faqSchema = faqs.length ? {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question', name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    } : null;
+    const extraHead = `<script type="application/ld+json">${JSON.stringify(articleSchema)}</script>`
+      + (faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>` : '');
     write(`news-${n.slug}.html`, page({
       title: `${n.title} | Shandong Galaxy`,
       description: n.excerpt,
-      keywords: 'modular building news, container house industry, Shandong Galaxy',
-      canonical: `news-${n.slug}`, active: 'news', body,
-      extraHead: `<script type="application/ld+json">${JSON.stringify({
-        '@context': 'https://schema.org', '@type': 'Article',
-        headline: n.title, datePublished: n.date,
-        image: `https://www.galaxyprefabhouse.com/images/${n.image}`,
-        publisher: { '@type': 'Organization', name: COMPANY.shortName },
-      })}</script>`,
+      keywords: n.keywords || 'modular building news, container house industry, Shandong Galaxy',
+      canonical: `news-${n.slug}`, active: 'news', body, extraHead,
     }));
   });
 }

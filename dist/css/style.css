@@ -317,6 +317,24 @@ p { margin: 0; }
 .article-hero { width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 28px; }
 .article-body p { color: var(--ink-2); font-size: 16px; line-height: 1.9; margin-bottom: 20px; }
 .article-body p:first-child { color: var(--ink); font-size: 17px; }
+.article-body h2 { font-size: 25px; color: var(--ink); margin: 40px 0 16px; padding-left: 14px; border-left: 3px solid var(--blue); line-height: 1.35; }
+.article-body a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.article-body a:hover { color: var(--blue-bright); }
+.article-body strong { color: var(--ink); }
+.article-figure { margin: 28px 0 32px; }
+.article-figure img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.article-figure figcaption { font-size: 13px; color: var(--ink-3); margin-top: 10px; text-align: center; font-style: italic; }
+.article-ul { margin: 0 0 24px; padding-left: 4px; list-style: none; }
+.article-ul li { position: relative; padding-left: 24px; margin-bottom: 12px; color: var(--ink-2); font-size: 16px; line-height: 1.8; }
+.article-ul li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.article-faq { margin-top: 40px; }
+.article-faq h2 { margin-top: 0; }
+.faq-item { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; background: var(--white); }
+.faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 16px; color: var(--ink); list-style: none; position: relative; padding-right: 48px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 20px; top: 14px; font-size: 22px; color: var(--blue); line-height: 1.2; }
+.faq-item[open] summary::after { content: "\2212"; }
+.faq-item p { padding: 0 20px 18px; margin: 0; font-size: 15.5px; color: var(--ink-2); line-height: 1.85; }
 .article-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); flex-wrap: wrap; font-size: 14px; }
 .article-nav a { color: var(--blue); font-weight: 600; }
 .article-nav a:hover { color: var(--blue-bright); }
