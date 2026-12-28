@@ -15,10 +15,11 @@ const NAV_ITEMS = [
 ];
 
 function megaMenu() {
-  const items = PRODUCTS.slice(0, 8).map(p =>
+  const regularProducts = PRODUCTS.filter(p => p.slug !== 'one-stop-solution');
+  const items = regularProducts.map(p =>
     `<a href="product-${p.slug}.html">${p.name}</a>`
   ).join('');
-  const solution = PRODUCTS[8];
+  const solution = PRODUCTS.find(p => p.slug === 'one-stop-solution');
   return `<div class="mega-menu"><div class="mega-grid">${items}
     <a class="mega-solution" href="product-${solution.slug}.html">${solution.name} →</a>
   </div></div>`;
@@ -51,7 +52,8 @@ function footer() {
     <div class="footer-col"><h4>Products</h4>
       <a href="product-camp.html">Camp</a><a href="product-quick-assembly-container-house.html">Quick-assembly House</a>
       <a href="product-packaged-container-house.html">Packaged House</a><a href="product-expandable-container-house.html">Expandable House</a>
-      <a href="product-folding-container-house.html">Folding House</a><a href="product-one-stop-solution.html">One-stop Solution</a>
+      <a href="product-folding-container-house.html">Folding House</a><a href="product-outdoor-kitchen.html">Outdoor Kitchen</a>
+      <a href="product-one-stop-solution.html">One-stop Solution</a>
     </div>
     <div class="footer-col"><h4>Company</h4>
       <a href="about.html">About us</a><a href="projects.html">Projects</a><a href="news.html">News</a><a href="contact.html">Contact us</a>
@@ -76,7 +78,7 @@ function schemaOrg() {
   return `<script type="application/ld+json">${JSON.stringify(org)}</script>`;
 }
 
-function head({ title, description, keywords, canonical, extra = '' }) {
+function head({ title, description, keywords, canonical, ogImage, extra = '' }) {
   return `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8">
@@ -90,7 +92,7 @@ function head({ title, description, keywords, canonical, extra = '' }) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
-<meta property="og:image" content="https://www.galaxyprefabhouse.com/images/logo.webp">
+<meta property="og:image" content="https://www.galaxyprefabhouse.com/images/${ogImage || 'logo.webp'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.webp" type="image/webp">
 <link rel="stylesheet" href="css/style.css">
@@ -104,8 +106,8 @@ function foot() {
 </body></html>`;
 }
 
-function page({ title, description, keywords, canonical, active, body, extraHead }) {
-  return head({ title, description, keywords, canonical, extra: extraHead || '' })
+function page({ title, description, keywords, canonical, active, body, ogImage, extraHead }) {
+  return head({ title, description, keywords, canonical, ogImage, extra: extraHead || '' })
     + nav(active) + body + foot();
 }
 

@@ -99,7 +99,7 @@ function buildHome() {
     <div class="hero-copy">
       <span class="eyebrow">Since ${COMPANY.founded} · Shandong, China</span>
       <h1>Modular Buildings,<br><em>Built to Deliver.</em></h1>
-      <p class="hero-lead">Shandong Galaxy designs and manufactures container houses, space capsules and apple cabins — delivering move-in-ready, one-stop modular building solutions from five production bases across China.</p>
+      <p class="hero-lead">Shandong Galaxy designs and manufactures container houses, space capsules, apple cabins and outdoor kitchens — delivering move-in-ready, one-stop modular building solutions from five production bases across China.</p>
       <div class="hero-stats">
         <div><strong>${COMPANY.founded}</strong><span>Founded</span></div>
         <div><strong>5</strong><span>Production Bases</span></div>
@@ -124,7 +124,7 @@ function buildHome() {
 
   <!-- 1. Products -->
   <section class="section"><div class="container">
-    <div class="section-head"><span class="eyebrow">Our Products</span><h2>What We Build</h2><p>From container houses to futuristic capsules, we offer a complete range of modular structures for living, working and hospitality.</p></div>
+    <div class="section-head"><span class="eyebrow">Our Products</span><h2>What We Build</h2><p>From container houses and futuristic capsules to fully equipped outdoor kitchens, we offer a complete range of modular structures for living, working and hospitality.</p></div>
     <div class="product-grid">${HOME_PRODUCTS.map(productCard).join('')}</div>
     <div style="text-align:center;margin-top:38px"><a href="products.html" class="btn btn-outline btn-arrow">View All Products</a></div>
   </div></section>
@@ -161,9 +161,9 @@ function buildHome() {
   </div></section>`;
 
   write('index.html', page({
-    title: 'Shandong Galaxy | Modular Container Houses, Space Capsules & One-stop Building Solutions',
+    title: 'Shandong Galaxy | Modular Container Houses, Space Capsules & Outdoor Kitchens',
     description: COMPANY.description,
-    keywords: 'container house, modular building, space capsule, apple cabin, camp, prefab house, China manufacturer, Shandong Galaxy',
+    keywords: 'container house, modular building, space capsule, apple cabin, outdoor kitchen, camp, prefab house, China manufacturer, Shandong Galaxy',
     canonical: '', active: 'home', body,
   }));
 }
@@ -172,7 +172,21 @@ function buildHome() {
    PRODUCTS (listing)
    ============================================================ */
 function buildProducts() {
-  const body = `${crumb('Products')}${pageHead('Our Products', 'Explore our full range of modular container houses, camps, capsules and one-stop building solutions.')}
+  const kitchen = PRODUCTS.find(p => p.slug === 'outdoor-kitchen');
+  const body = `${crumb('Products')}${pageHead('Our Products', 'Explore modular container houses, camps, capsules, outdoor kitchens and one-stop building solutions.')}
+  <section class="series-feature"><div class="container">
+    <div class="series-feature-card">
+      <div class="series-feature-image"><img src="images/${kitchen.image}" alt="Outdoor Kitchen Series with integrated grill, sink, refrigerator and storage" width="1600" height="1200"></div>
+      <div class="series-feature-content">
+        <span class="series-badge">New Product Series</span>
+        <span class="eyebrow">Outdoor Living</span>
+        <h2>Outdoor Kitchen Series</h2>
+        <p>Eight factory-integrated configurations for courtyards, villas, resorts and campsites — combining grilling, preparation, refrigeration and storage in one durable stainless steel unit.</p>
+        <div class="series-feature-points"><span>8 models</span><span>304 steel worktop</span><span>Custom finishes</span></div>
+        <a href="product-outdoor-kitchen.html" class="btn btn-light btn-arrow">Explore the Series</a>
+      </div>
+    </div>
+  </div></section>
   <section class="section"><div class="container">
     <div class="product-grid">${PRODUCTS.map(productCard).join('')}</div>
   </div></section>
@@ -181,9 +195,9 @@ function buildProducts() {
     <a href="contact.html" class="btn btn-light btn-arrow">Get a Quote</a>
   </div></section>`;
   write('products.html', page({
-    title: 'Products | Shandong Galaxy — Container Houses, Space Capsules & More',
-    description: 'Browse Shandong Galaxy products: camp, quick-assembly, packaged, expandable, folding, special containers, space capsules, apple cabins and one-stop modular building solutions.',
-    keywords: 'container house products, space capsule, apple cabin, modular camp, special container, Shandong Galaxy',
+    title: 'Products | Shandong Galaxy — Container Houses, Outdoor Kitchens & More',
+    description: 'Browse Shandong Galaxy products: container houses, camps, space capsules, apple cabins, the Outdoor Kitchen Series and one-stop modular building solutions.',
+    keywords: 'container house products, space capsule, apple cabin, outdoor kitchen, modular camp, special container, Shandong Galaxy',
     canonical: 'products', active: 'products', body,
   }));
 }
@@ -199,15 +213,47 @@ function buildProductDetails() {
           require('../data').PRODUCTS[(i + 1) % PRODUCTS.length].image,
           require('../data').PRODUCTS[(i + 2) % PRODUCTS.length].image,
         ];
-    const jsonLd = {
+    const jsonLd = p.variants ? {
+      '@context': 'https://schema.org', '@type': 'ProductGroup',
+      name: `${p.name} Series`, description: p.summary,
+      image: `https://www.galaxyprefabhouse.com/images/${p.image}`,
+      brand: { '@type': 'Brand', name: COMPANY.shortName },
+      variesBy: ['Model', 'Finish'],
+      hasVariant: p.variants.map(v => ({
+        '@type': 'Product', name: v.name, description: v.note,
+        additionalProperty: [
+          { '@type': 'PropertyValue', name: 'Body dimensions', value: v.dimensions },
+          { '@type': 'PropertyValue', name: 'Net weight', value: v.weight },
+          { '@type': 'PropertyValue', name: 'Packed size / weight', value: v.packed },
+        ],
+      })),
+    } : {
       '@context': 'https://schema.org', '@type': 'Product',
       name: p.name, description: p.summary,
       image: `https://www.galaxyprefabhouse.com/images/${p.image}`,
       brand: { '@type': 'Brand', name: COMPANY.shortName },
     };
+    const seriesSections = p.variants ? `
+    <section class="section section-alt series-details" id="series-highlights"><div class="container">
+      <div class="section-head"><span class="eyebrow">Why Choose This Series</span><h2>Designed for Complete Outdoor Cooking</h2><p>Every model combines durable materials, integrated utilities and a practical cooking layout, with options for different sites and operating needs.</p></div>
+      <div class="highlight-grid">
+        ${p.highlights.map(h => `<div class="highlight-card"><span class="highlight-number">${fmt(p.highlights.indexOf(h) + 1)}</span><h3>${h.title}</h3><p>${h.desc}</p></div>`).join('')}
+      </div>
+    </div></section>
+    <section class="section" id="series-models"><div class="container">
+      <div class="section-head"><span class="eyebrow">Models & Specifications</span><h2>Eight Configurations</h2><p>Dimensions and weights below are based on standard production configurations. Final specifications may vary slightly with customization.</p></div>
+      <div class="variant-table-wrap"><table class="variant-table">
+        <thead><tr><th>Model</th><th>Body Dimensions</th><th>Net Weight</th><th>Packed Size / Weight</th><th>Configuration</th></tr></thead>
+        <tbody>${p.variants.map(v => `<tr><th>${v.name}</th><td>${v.dimensions}</td><td>${v.weight}</td><td>${v.packed}</td><td>${v.note}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <div class="series-options">
+        <div><span class="eyebrow">Optional Accessories</span><h3>Configure Your Kitchen</h3><p>Choose from additional cooking appliances and custom layouts to match your menu, site and service style.</p></div>
+        <ul>${p.options.map(o => `<li>${o}</li>`).join('')}</ul>
+      </div>
+    </div></section>` : '';
     const body = `${crumb(`<a href="products.html">Products</a><span>/</span>${p.name}`)}
     <section class="section"><div class="container"><div class="detail-layout">
-      <div><img class="detail-hero-img" src="images/${p.image}" alt="${p.name}" width="900" height="700">
+      <div><img class="detail-hero-img" src="images/${p.image}" alt="${p.name}" width="1600" height="1200">
         <div class="detail-gallery">
           ${extras.map((img, gi) => `<img src="images/${img}" alt="${p.name} photo ${gi + 2}" loading="lazy">`).join('')}
         </div>
@@ -223,16 +269,16 @@ function buildProductDetails() {
           <a href="${COMPANY.whatsappLink}" target="_blank" rel="noopener" class="btn btn-outline">Chat on WhatsApp</a>
         </div>
       </div>
-    </div></div></section>
+    </div></div></section>${seriesSections ? `\n    ${seriesSections}` : ''}
     <section class="cta-band"><div class="container cta-inner">
       <div><h2>Interested in ${p.name}?</h2><p>Contact our team for pricing, lead time and customization options.</p></div>
       <a href="contact.html" class="btn btn-light btn-arrow">Contact Us</a>
     </div></section>`;
     write(`product-${p.slug}.html`, page({
-      title: `${p.name} | Shandong Galaxy`,
+      title: `${p.name}${p.variants ? ' Series' : ''} | Shandong Galaxy`,
       description: `${p.summary} ${p.detail.slice(0, 120)}`,
-      keywords: `${p.name}, ${p.tag}, modular building, Shandong Galaxy`,
-      canonical: `product-${p.slug}`, active: 'product', body,
+      keywords: `${p.name}, ${p.tag}, outdoor kitchen, modular building, Shandong Galaxy`,
+      canonical: `product-${p.slug}`, active: 'product', body, ogImage: p.image,
       extraHead: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
     }));
   });
@@ -542,7 +588,7 @@ function buildAgentFiles() {
 
 > ${COMPANY.description}
 
-Founded in ${COMPANY.founded}, headquartered in ${COMPANY.headquarters}. ${COMPANY.employees} employees, five production bases across China. We design, manufacture and install container houses, space capsules, apple cabins and one-stop modular building solutions.
+Founded in ${COMPANY.founded}, headquartered in ${COMPANY.headquarters}. ${COMPANY.employees} employees, five production bases across China. We design, manufacture and install container houses, space capsules, apple cabins, outdoor kitchens and one-stop modular building solutions.
 
 ## Products
 ${productLines}
@@ -582,7 +628,7 @@ ${productLines}
         displayName: 'Shandong Galaxy Product Catalog',
         type: 'text/html',
         url: `${base}/products`,
-        description: 'Full catalog of modular container houses, camps, space capsules and apple cabins.',
+        description: 'Full catalog of modular container houses, camps, space capsules, apple cabins and the Outdoor Kitchen Series.',
         capabilities: ['ProductCatalog'],
         representativeQueries: [
           'browse container house and space capsule products',

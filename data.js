@@ -27,10 +27,10 @@ const COMPANY = {
   email: 'sales@galaxyprefabhouse.com',
   phone: '+86 186 5472 2087',
   address: 'Changle Development Zone, Weifang, Shandong, China',
-  description: 'Shandong Galaxy New Building Materials Co., Ltd, founded in 2016, is a leading manufacturer of modular container houses, space capsules and apple cabins, providing one-stop modular building solutions with 5 production bases across China.',
+  description: 'Shandong Galaxy New Building Materials Co., Ltd, founded in 2016, is a leading manufacturer of modular container houses, space capsules, apple cabins and outdoor kitchens, providing one-stop modular building solutions with 5 production bases across China.',
 };
 
-/* ---------------- 产品（9 项，顺序即展示顺序） ---------------- */
+/* ---------------- 产品（10 项，顺序即展示顺序） ---------------- */
 const PRODUCTS = [
   {
     slug: 'camp',
@@ -107,6 +107,46 @@ const PRODUCTS = [
     specs: [['Design', 'Curved modern exterior'], ['Glazing', 'Panoramic front window'], ['Options', 'Solar power, smart home']],
   },
   {
+    slug: 'outdoor-kitchen',
+    name: 'Outdoor Kitchen',
+    tag: 'Outdoor Living Series',
+    image: 'product-outdoor-kitchen.webp',
+    gallery: ['product-outdoor-kitchen-2.webp', 'product-outdoor-kitchen-3.webp'],
+    summary: 'A factory-integrated outdoor kitchen series combining grilling, food preparation, refrigeration, storage and social space in one weather-ready unit.',
+    detail: 'The Outdoor Kitchen Series is designed for courtyards, villas, resorts, campsites and commercial hospitality projects. Each model is manufactured with a durable stainless steel body, integrated lighting, dedicated electrics and plumbing, and a complete cooking layout. Choose from eight configurations, including a compact original model, a wide flagship unit and a space-saving foldable version. Finishes, appliances and accessories can be customized to match your project.',
+    specs: [
+      ['Series', '8 configurable models'],
+      ['Body', 'Stainless steel inner and outer shell'],
+      ['Worktop', '304 stainless steel'],
+      ['Standard functions', 'Grill, sink, refrigeration, storage, lighting'],
+      ['Mobility', 'Adjustable legs + locking casters'],
+      ['Customization', 'Size, finish, appliances and accessories'],
+    ],
+    highlights: [
+      { title: 'All-in-One Cooking Station', desc: 'Grilling, washing, food preparation, refrigeration and storage are integrated into one clean, efficient layout.' },
+      { title: 'Built for Outdoor Use', desc: 'Weather-resistant construction, sealed cabinet doors and outdoor-rated electrical components support year-round operation.' },
+      { title: 'Factory-Integrated Systems', desc: 'Lighting, power distribution, water lines and appliances are installed and tested before delivery.' },
+      { title: 'Eight Configurations', desc: 'From a 2.25 m compact unit to a 3.5 m flagship model, plus folding and open-frame options for different sites.' },
+      { title: 'Ready to Move', desc: 'Adjustable support legs and locking casters make positioning and relocation straightforward.' },
+      { title: 'Custom Finishes', desc: 'Choose stainless steel, mirror stainless steel or decorative metal panel finishes, with optional appliance upgrades.' },
+    ],
+    variants: [
+      { name: 'Export Standard Model', dimensions: '2.85 × 0.73 × 2.28 m', weight: '800 kg', packed: '2.93 × 0.78 × 2.46 m / 900 kg', note: 'Full enclosed layout with upper cabinets, range hood, refrigerator and ambient lighting.' },
+      { name: 'Original Model', dimensions: '2.25 × 0.73 × 2.28 m', weight: '650 kg', packed: '2.33 × 0.78 × 2.46 m / 760 kg', note: 'Compact configuration for smaller courtyards and terraces.' },
+      { name: 'Flagship Model', dimensions: '3.50 × 0.73 × 2.28 m', weight: '900 kg', packed: '3.58 × 0.78 × 2.46 m / 1,030 kg', note: 'Wide cooking surface with expanded storage and preparation space.' },
+      { name: 'Foldable Model', dimensions: '2.80 × 0.96 × 1.15 m', weight: '600 kg', packed: '2.93 × 1.04 × 1.24 m / 680 kg', note: 'Hydraulic folding canopy saves space when closed; motorized wine rack and display optional.' },
+      { name: 'Simple Style Model', dimensions: '2.85 × 0.91 × 2.37 m', weight: '600 kg', packed: '2.93 × 1.12 × 2.47 m / 700 kg', note: 'Open-frame design with a removable top for compact packing and easy transport.' },
+      { name: 'Domestic Standard Model', dimensions: '2.85 × 0.96 × 2.30 m', weight: '820 kg', packed: '2.93 × 1.04 × 2.50 m / 980 kg', note: 'Enclosed model with lifting rings, full appliance package and premium storage.' },
+      { name: 'Mirror Stainless Steel Model', dimensions: '2.85 × 0.96 × 2.30 m', weight: '820 kg', packed: '2.93 × 1.04 × 2.50 m / 980 kg', note: 'Standard configuration with a reflective mirror stainless steel exterior.' },
+      { name: 'Metal Carved Panel Model', dimensions: '2.85 × 0.96 × 2.30 m', weight: '820 kg', packed: '2.93 × 1.04 × 2.50 m / 980 kg', note: 'Decorative metal panel body with a Ford-blue glass top panel for a distinctive finish.' },
+    ],
+    options: [
+      'Viewing-window barbecue grill', 'Cast-iron griddle', 'Electric pull-out basket',
+      'Pizza oven and griddle', 'Six-burner barbecue grill', 'Side burner',
+      'Ceramic barbecue grill', 'Motorized rotisserie', 'Custom dimensions and layouts',
+    ],
+  },
+  {
     slug: 'one-stop-solution',
     name: 'One-stop Modular Building Solution',
     tag: 'Turnkey Service',
@@ -117,8 +157,8 @@ const PRODUCTS = [
   },
 ];
 
-/* 首页产品卡片只展示前 8 项（不含一站式解决方案） */
-const HOME_PRODUCTS = PRODUCTS.slice(0, 8);
+/* 首页展示全部实体产品（不含一站式服务），让新产品系列直接露出 */
+const HOME_PRODUCTS = PRODUCTS.filter(p => p.slug !== 'one-stop-solution');
 
 /* ---------------- 客户案例（最新放在数组最前面） ----------------
    字段说明：
