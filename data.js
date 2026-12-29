@@ -111,7 +111,7 @@ const PRODUCTS = [
     name: 'Outdoor Kitchen',
     tag: 'Outdoor Living Series',
     image: 'product-outdoor-kitchen.webp',
-    gallery: ['product-outdoor-kitchen-2.webp', 'product-outdoor-kitchen-3.webp'],
+    gallery: ['product-outdoor-kitchen-2.webp', 'product-outdoor-kitchen-3.webp', 'product-outdoor-kitchen-4.webp'],
     summary: 'A factory-integrated outdoor kitchen series combining grilling, food preparation, refrigeration, storage and social space in one weather-ready unit.',
     detail: 'The Outdoor Kitchen Series is designed for courtyards, villas, resorts, campsites and commercial hospitality projects. Each model is manufactured with a durable stainless steel body, integrated lighting, dedicated electrics and plumbing, and a complete cooking layout. Choose from eight configurations, including a compact original model, a wide flagship unit and a space-saving foldable version. Finishes, appliances and accessories can be customized to match your project.',
     specs: [

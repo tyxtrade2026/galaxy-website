@@ -254,7 +254,7 @@ function buildProductDetails() {
     const body = `${crumb(`<a href="products.html">Products</a><span>/</span>${p.name}`)}
     <section class="section"><div class="container"><div class="detail-layout">
       <div><img class="detail-hero-img" src="images/${p.image}" alt="${p.name}" width="1600" height="1200">
-        <div class="detail-gallery">
+        <div class="detail-gallery gallery-${extras.length}">
           ${extras.map((img, gi) => `<img src="images/${img}" alt="${p.name} photo ${gi + 2}" loading="lazy">`).join('')}
         </div>
       </div>
